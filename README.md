@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# React Candlesticks Crypto Price Chart Example
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React example that uses [`react-candlesticks`](https://www.npmjs.com/package/react-candlesticks) to build an interactive crypto price chart with free public market data.
 
-Currently, two official plugins are available:
+The demo fetches OHLCV candles from the Binance Spot API and renders them with candlesticks, volume, optional chart styles, and technical indicators.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Fetches public crypto kline/candlestick data from Binance
+- Supports BTCUSDT, ETHUSDT, SOLUSDT, and BNBUSDT
+- Lets users change candle granularity
+- Switches between candlesticks, OHLC bars, and area charts
+- Shows a synchronized volume panel
+- Adds and removes SMA, EMA, Bollinger Bands, RSI, and MACD indicators
+- Uses React, TypeScript, Vite, and `react-candlesticks`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting Started
 
-## Expanding the ESLint configuration
+Install dependencies:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Run the dev server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Data Source
+
+This example uses the public Binance kline endpoint:
+
+```text
+https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=300
+```
+
+No API key is required for this tutorial-style example. For production apps, consider routing market data through your own backend so you can cache responses, handle rate limits, and normalize data across providers.
+
+## Learn More
+
+- [`react-candlesticks` on npm](https://www.npmjs.com/package/react-candlesticks)
+- [`react-candlesticks` docs](https://docs.reactcandlesticks.com/docs/getting-started)
+- [Binance Spot API kline docs](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#klinecandlestick-data)
