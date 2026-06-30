@@ -1,0 +1,75 @@
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.crypto-dashboard {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100vh;
+  background: #151515;
+  color: #e5e7eb;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+  border-bottom: 1px solid rgb(148 163 184 / 24%);
+  font-size: 12px;
+}
+
+.toolbar label {
+  display: grid;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.toolbar select,
+.toggle-group button {
+  min-height: 34px;
+  border: 1px solid rgb(148 163 184 / 35%);
+  border-radius: 4px;
+  background: #111827;
+  color: #f8fafc;
+  font: inherit;
+}
+
+.toolbar select {
+  padding: 0 10px;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggle-group button {
+  padding: 0 10px;
+  text-transform: uppercase;
+}
+
+.toggle-group button.is-active {
+  border-color: #38bdf8;
+  background: #075985;
+}
+
+.chart-wrap {
+  position: relative;
+  min-height: 0;
+}
+
+.chart-status {
+  position: absolute;
+  inset: 16px auto auto 16px;
+  z-index: 1;
+  margin: 0;
+  color: #cbd5e1;
+}
