@@ -208,6 +208,7 @@ export default function App() {
             granularity={granularity}
             theme="dark"
             initialScrollToLatest
+            scaleSmoothing
           >
             <Panel heightRatio={3}>
               {chartType === 'candles' ? <Candlesticks /> : null}
